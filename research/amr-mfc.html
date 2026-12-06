@@ -139,7 +139,7 @@
         <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/SB_grid.mp4"></video><figcaption>(a) Grid</figcaption></figure>
         <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/SB_patch.mp4"></video><figcaption>(b) Patches</figcaption></figure>
       </div>
-      <p class="meta">Shock-bubble interaction with (a) the AMR grid and (b) the patch outlines of each level overlaid on the volume fraction.</p>
+      <p class="meta">Shock-bubble interaction with (a) the AMR grid and (b) the patch outlines of each level overlaid on the volume fraction. Full screen shows the grid best.</p>
 
       <p>The AMR result matches the uniform 512&sup2; solution closely. Its rms error is 5.2&times;10<sup>&minus;3</sup>, about ten times lower than that of a uniform 64&sup2; grid. The run is also 5.57&times; faster than the uniform 512&sup2; run on CPU and 2.94&times; faster on GPU.</p>
 
@@ -161,7 +161,7 @@
         <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/KH_grid.mp4"></video><figcaption>(a) Grid</figcaption></figure>
         <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/KH_patch.mp4"></video><figcaption>(b) Patches</figcaption></figure>
       </div>
-      <p class="meta">Kelvin-Helmholtz instability with (a) the AMR grid and (b) the patch outlines of each level overlaid on the volume fraction.</p>
+      <p class="meta">Kelvin-Helmholtz instability with (a) the AMR grid and (b) the patch outlines of each level overlaid on the volume fraction. Full screen shows the grid best.</p>
 
       <p>AMR again reproduces the fine vortex structure of the uniform 512&sup2; solution, with an rms error of 3.2&times;10<sup>&minus;2</sup> against 3.7&times;10<sup>&minus;1</sup> for the uniform 64&sup2; grid. Because more of the domain needs refinement, the speedup is smaller than in the first case: 1.95&times; on CPU and 1.68&times; on GPU.</p>
 
@@ -174,6 +174,52 @@
         <img style="max-width:420px;margin:0 auto" src="/media/amr-mfc/KH_time.png" alt="Wall time of uniform 512 squared and AMR runs on CPU and GPU for the Kelvin-Helmholtz case">
         <figcaption>Wall time of the uniform 512&sup2; and AMR runs on CPU and GPU.</figcaption>
       </figure>
+
+      <h2>Benchmark Gallery</h2>
+
+      <p>The case below are standard benchmarks for compressible-flow solvers. Each was run with three levels of refinement on a single GPU.</p>
+
+            <h3>2D Riemann Problem, Configuration 3</h3>
+      <div class="figure-row">
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/LAXLIU3_grid.mp4"></video><figcaption>(a) Grid</figcaption></figure>
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/LAXLIU3_patch.mp4"></video><figcaption>(b) Patches</figcaption></figure>
+      </div>
+      <p class="meta">Two-dimensional Riemann problem, configuration 3, with (a) the AMR grid and (b) the patch outlines of each level overlaid on the density. Full screen shows the grid best.</p>
+
+      <h3>2D Riemann Problem, Configuration 12</h3>
+      <div class="figure-row">
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/LAXLIU_grid.mp4"></video><figcaption>(a) Grid</figcaption></figure>
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/LAXLIU_patch.mp4"></video><figcaption>(b) Patches</figcaption></figure>
+      </div>
+      <p class="meta">Two-dimensional Riemann problem, configuration 12, with (a) the AMR grid and (b) the patch outlines of each level overlaid on the density. Full screen shows the grid best.</p>
+
+      <h3>Richtmyer-Meshkov Instability</h3>
+      <div class="figure-row">
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/RM_grid.mp4"></video><figcaption>(a) Grid</figcaption></figure>
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/RM_patch.mp4"></video><figcaption>(b) Patches</figcaption></figure>
+      </div>
+      <p class="meta">Mach 1.5 shock crossing a perturbed light-heavy gas interface (density ratio 5), with (a) the AMR grid and (b) the patch outlines of each level overlaid on the density. Full screen shows the grid best.</p>
+
+      <h3>Rayleigh-Taylor Instability</h3>
+      <div class="figure-row">
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/RT_grid.mp4"></video><figcaption>(a) Grid</figcaption></figure>
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/RT_patch.mp4"></video><figcaption>(b) Patches</figcaption></figure>
+      </div>
+      <p class="meta">Heavy fluid above light fluid under gravity (density ratio 3), with (a) the AMR grid and (b) the patch outlines of each level overlaid on the density. Full screen shows the grid best.</p>
+
+            <h3>Triple-point Shock Interaction</h3>
+      <div class="figure-row stack">
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/TRIPLE_grid.mp4"></video><figcaption>(a) Grid</figcaption></figure>
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/TRIPLE_patch.mp4"></video><figcaption>(b) Patches</figcaption></figure>
+      </div>
+      <p class="meta">Triple-point shock interaction between two materials, with (a) the AMR grid and (b) the patch outlines of each level overlaid on the density (log scale). Full screen shows the grid best.</p>
+
+      <h3>Implosion Problem</h3>
+      <div class="figure-row">
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/IMPLOSION_grid.mp4"></video><figcaption>(a) Grid</figcaption></figure>
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/IMPLOSION_patch.mp4"></video><figcaption>(b) Patches</figcaption></figure>
+      </div>
+      <p class="meta">Implosion in a closed box with reflecting walls, with (a) the AMR grid and (b) the patch outlines of each level overlaid on the density. Full screen shows the grid best.</p>
 
       <footer>&copy; 2026 Nhan Truong Research</footer>
     </div>

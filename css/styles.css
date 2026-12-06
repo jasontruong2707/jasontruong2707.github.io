@@ -201,9 +201,9 @@ body {
 
 /* ---------- Main ---------- */
 /* Side padding scales with the viewport so the content never touches the edges */
-main { flex: 1; margin-left: 220px; padding: 3rem clamp(1.5rem, 5vw, 4rem) 2.5rem; min-width: 0; }
+main { flex: 1; margin-left: 220px; padding: 3rem clamp(1.25rem, 3vw, 2rem) 2.5rem; min-width: 0; }
 
-.container { max-width: 860px; margin: 0 auto; }
+.container { max-width: 1100px; margin: 0 auto; }
 
 h1, h2, h3 { font-family: var(--serif); }
 h1 { font-size: 2.05rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
@@ -279,7 +279,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
    and the box still reads as a horizontal rectangle */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
   margin: 1.5rem 0;
 }
@@ -324,7 +324,7 @@ a.tile:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,0.
 }
 
 /* Project boxes: two across, image on top */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin: 1.5rem 0; }
 .card { display: block; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: inherit; background: #fff; overflow: hidden; }
 .card:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
 .card img { width: 100%; height: auto; aspect-ratio: 11 / 5; object-fit: cover; display: block; border-bottom: 1px solid var(--line); border-radius: 0; }
@@ -372,6 +372,7 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
 .figure-row { display: flex; gap: 1rem; flex-wrap: wrap; }
 .figure-row > * { flex: 1; min-width: 280px; }
 .figure-row figcaption { text-align: center; }
+.figure-row.stack { flex-direction: column; }
 .narrow { max-width: 680px; margin-left: auto; margin-right: auto; }
 
 /* ---------- Status tags ---------- */
@@ -426,6 +427,8 @@ footer {
 /* ---------- Responsive ---------- */
 /* Once the summary stacks, the figure column no longer needs the h1 offset */
 @media (max-width: 640px) {
+  .tiles { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
   .summary-figs { padding-top: 0; }
 }
 
