@@ -32,7 +32,7 @@
         <a class="active" href="/research/multiphase-flow.html">Multiphase Flow</a>
         <a href="/research/turbulent-flow.html">Turbulent Flow</a>
         <a href="/research/combustion.html">Combustion</a>
-        <a href="/research/machine-learning.html">Machine Learning</a>
+        <a href="/research/numerical-acceleration.html">Numerical Acceleration</a>
       </details>
       <details name="nav" class="nav-group">
         <summary>Publications</summary>
@@ -77,7 +77,7 @@
 
       <p>Fuel droplets in a high-speed combustor often carry a trapped gas pocket. When a shock passes through the droplet, that cavity collapses in a micro-explosion, sending out secondary shocks and a high-speed internal jet that tears the droplet apart far faster than a solid droplet would. The same effect can sharpen fuel-air mixing in ramjet, scramjet and detonation engines, so it is worth knowing how much the cavity actually changes the breakup.</p>
 
-      <p>I ran 2D simulations in <a href="https://jax-fluids.readthedocs.io/en/latest/">JAX-Fluids</a> for this, comparing a droplet with no cavity against cavities placed toward the front and the back of the droplet, and tracking the surviving liquid area over time. Before that, I validated the framework. The numerical schlieren reproduced the wave pattern from the shock-water-column experiments of Sembian and co-workers (incident, reflected and transmitted waves, the Mach stem, the triple point and the slip surface).</p>
+      <p>I first validated <a href="https://jax-fluids.readthedocs.io/en/latest/">JAX-Fluids</a> against the shock-water-column experiments of Sembian and co-workers. The numerical schlieren reproduced their wave pattern: the incident, reflected and transmitted waves, the Mach stem, the triple point and the slip surface. I then ran 2D simulations that compare a droplet with no cavity against cavities placed toward the front and the back of the droplet, and tracked the surviving liquid area over time.</p>
 
       <div class="figure-row">
         <figure><video autoplay loop muted playsinline controls src="/media/shock-droplet-cavity/nocavity.mp4"></video></figure>
@@ -85,7 +85,7 @@
       </div>
       <p class="meta">Numerical schlieren for a Mach 2.4 shock striking a droplet without a cavity (left) and with an embedded cavity (right). The cavity collapse drives an internal jet that tears the droplet apart faster than the no-cavity case.</p>
 
-      <p>An off-center cavity loses liquid area noticeably faster than a centered one or no cavity at all, so where the pocket sits matters as much as whether it is there. The current direction is to understand how the deformation and mixing scale with the interface length of the cavity, meaning the size of the gas-liquid interface inside the droplet, and use that to explain why some cavity geometries drive faster, more thorough breakup than others.</p>
+      <p>An off-center cavity loses liquid area noticeably faster than a centered cavity or no cavity, so the position of the pocket matters as much as its presence. The current work studies how deformation and mixing scale with the interface length of the cavity, that is, the size of the gas-liquid interface inside the droplet. This scaling should explain why some cavity geometries break up the droplet faster and more completely than others.</p>
 
       <footer>&copy; 2026 Nhan Truong Research</footer>
     </div>

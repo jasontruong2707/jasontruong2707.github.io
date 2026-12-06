@@ -14,7 +14,7 @@ extracurricular.html    Extracurricular index
 news.html               News and talks index
 
 research/               Four area pages (multiphase-flow, turbulent-flow,
-                        combustion, machine-learning), each listing its
+                        combustion, numerical-acceleration), each listing its
                         projects as cards, plus one page per project
 extracurricular/        One page per activity
 news/                   One page per news post

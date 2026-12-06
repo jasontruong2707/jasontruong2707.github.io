@@ -32,7 +32,7 @@
         <a href="/research/multiphase-flow.html">Multiphase Flow</a>
         <a href="/research/turbulent-flow.html">Turbulent Flow</a>
         <a class="active" href="/research/combustion.html">Combustion</a>
-        <a href="/research/machine-learning.html">Machine Learning</a>
+        <a href="/research/numerical-acceleration.html">Numerical Acceleration</a>
       </details>
       <details name="nav" class="nav-group">
         <summary>Publications</summary>
@@ -74,14 +74,14 @@
       <p class="meta">Combustion &middot; Completed<br>
       Authors: Kamin Manu, Nhan Truong, Prashant Khare</p>
 
-      <p>A ramjet has to atomize, vaporize, mix and ignite liquid fuel within a few milliseconds while the air rushes past at a hundred meters a second. A V-gutter anchors the flame so it does not blow out, but the high temperature, dense spray and shocks make the anchoring region almost impossible to measure directly, which is where LES earns its keep.</p>
+      <p>A ramjet must atomize, vaporize, mix and ignite liquid fuel within a few milliseconds while the air moves past at about a hundred meters per second. A V-gutter anchors the flame so it does not blow out. The high temperature, dense spray and shocks make this anchoring region almost impossible to measure directly, so LES is the practical tool for studying it.</p>
 
       <figure class="narrow">
         <img src="/media/les-bluff-body-combustor/domain.png" alt="LES simulation domain with the V-gutter flame holder">
         <figcaption>The LES domain. Liquid kerosene is injected into a 600 K air stream at 100 m/s, and a V-gutter mid-channel anchors the flame in its wake.</figcaption>
       </figure>
 
-      <p>The first surprise was the spray behavior near the holder. The droplets do not splash off the gutter as you would expect. They form a thin film that runs along the surface and vaporizes near the hot walls, putting a near-stoichiometric mixture right where the flame sits.</p>
+      <p>The spray near the flame holder behaved differently than expected. Instead of splashing off the gutter, the droplets form a thin film that runs along the surface and vaporizes near the hot walls. This film puts a near-stoichiometric mixture right where the flame is anchored.</p>
 
       <figure class="narrow">
         <img src="/media/les-bluff-body-combustor/fuel_film.png" alt="Liquid film formation on the V-gutter surface">
@@ -114,7 +114,7 @@
         <figcaption>Leading POD modes of the temperature field.</figcaption>
       </figure>
 
-      <p>How tightly the film-vaporization route couples to the instability modes of the flame is something the post-processing hints at but does not pin down. A thread worth pulling on with a reacting simulation built to ask that question directly.</p>
+      <p>The post-processing suggests that the film-vaporization route couples to the instability modes of the flame, but it does not show how strongly. A reacting simulation designed around that question is needed to answer it.</p>
 
       <footer>&copy; 2026 Nhan Truong Research</footer>
     </div>

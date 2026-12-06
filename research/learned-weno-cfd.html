@@ -32,7 +32,7 @@
         <a href="/research/multiphase-flow.html">Multiphase Flow</a>
         <a href="/research/turbulent-flow.html">Turbulent Flow</a>
         <a href="/research/combustion.html">Combustion</a>
-        <a class="active" href="/research/machine-learning.html">Machine Learning</a>
+        <a class="active" href="/research/numerical-acceleration.html">Numerical Acceleration</a>
       </details>
       <details name="nav" class="nav-group">
         <summary>Publications</summary>
@@ -69,14 +69,14 @@
   <main>
     <div class="container">
 
-      <a class="back" href="/research/machine-learning.html">&larr; Machine Learning</a>
+      <a class="back" href="/research/numerical-acceleration.html">&larr; Numerical Acceleration</a>
       <h1>Learned WENO Reconstruction for Compressible Turbulence</h1>
-      <p class="meta">Machine Learning &middot; Ongoing<br>
+      <p class="meta">Numerical Acceleration &middot; Ongoing<br>
       Authors: Nhan Truong</p>
 
-      <p>High-fidelity turbulence simulations are accurate but slow, and a single case can run for weeks. Recent work by Kochkov et al. (2021) and List et al. (2022) showed that training a neural network inside the solver, the solver-in-the-loop approach, can cut that by one to two orders of magnitude. I am carrying the idea into compressible turbulence, the regime that matters for high-speed propulsion, with the goal of a coarse-grid run that holds the accuracy of a much finer grid at a fraction of the cost.</p>
+      <p>High-fidelity turbulence simulations are accurate but slow, and a single case can run for weeks. Kochkov et al. (2021) and List et al. (2022) showed that training a neural network inside the solver, the solver-in-the-loop approach, can reduce that cost by one to two orders of magnitude. I am applying this idea to compressible turbulence, the regime that matters for high-speed propulsion. The goal is a coarse-grid run that keeps the accuracy of a much finer grid at a fraction of the cost.</p>
 
-      <p>A finite-volume step does three things. It reconstructs the flow state at each cell interface, hands those states to a Riemann solver for the numerical flux, then advances in time. I learn only the reconstruction step (the WENO part) and leave the rest fixed. That choice is deliberate. The reconstruction is where most of the coarse-grid error comes from, because the nonlinear WENO weights are hand-tuned heuristics that over-dissipate on an under-resolved grid. Keeping the Riemann solver and the flux differencing untouched means the scheme stays conservative and upwind-stable by construction, so the network nudges the interface states but cannot break the underlying physics. Learning the flux directly would throw that guarantee away and risk blowing up at shocks.</p>
+      <p>A finite-volume step reconstructs the flow state at each cell interface, passes those states to a Riemann solver for the numerical flux, and then advances in time. I learn only the reconstruction step (the WENO part) and keep the rest fixed. Most of the coarse-grid error comes from this step, because the nonlinear WENO weights are hand-tuned and over-dissipate on an under-resolved grid. Since the Riemann solver and the flux differencing stay unchanged, the scheme remains conservative and upwind-stable by construction. The network can adjust the interface states, but it cannot break the underlying physics. Learning the flux directly would lose that guarantee and risk instability at shocks.</p>
 
       <figure>
         <img src="/media/learned-weno-cfd/learned_weno_fv_pipeline.svg" alt="Finite-volume update loop with the learned WENO reconstruction">
@@ -86,37 +86,27 @@
       <p>The training targets come from a high-resolution DNS filtered down to the coarse grid, which gives the cell averages a faithful scheme should reproduce.</p>
 
       <figure>
-        <img src="/media/learned-weno-cfd/dns_vs_filtered_2d.png" alt="A fine-grid DNS snapshot and the same field filtered onto the coarse grid">
+        <img src="/media/learned-weno-cfd/dns_vs_filtered.png" alt="A fine-grid DNS snapshot and the same field filtered onto the coarse grid">
         <figcaption>A fine-grid DNS snapshot (left) and the same field filtered onto the coarse grid (right). The right panel is the coarse target the scheme is trained against.</figcaption>
       </figure>
 
-      <p>Training itself happens inside the differentiable solver. A coarse input rolls forward for a fixed number of steps with the network in the inner loop, the rolled-out trajectory is scored against the filtered DNS, and the loss gradient flows back through every step to update the weights.</p>
+      <p>Training happens inside the differentiable solver. A coarse input is advanced for a fixed number of steps with the network in the loop, the trajectory is scored against the filtered DNS, and the loss gradient flows back through every step to update the weights.</p>
 
       <figure>
         <img src="/media/learned-weno-cfd/weno3_nn_training_loop.svg" alt="WENO3 neural-network training loop with backpropagation through the differentiable solver">
         <figcaption>The WENO3-NN training loop.</figcaption>
       </figure>
 
-      <p>I benchmarked the learned WENO3 against the standard WENO3-JS and WENO5-Z schemes and against ALDM, with a 512&times;512 DNS as the reference. On decaying 2D compressible homogeneous isotropic turbulence (64&times;64, turbulent Mach number 0.4), the trained scheme follows the DNS density-RMS decay, kinetic-energy decay, and energy spectrum more closely than the third-order baseline does at the same resolution. The density field stays sharper too.</p>
+      <p>I compare the learned WENO3 (WENO3-NN) with ALDM on decaying 2D compressible homogeneous isotropic turbulence at 64&times;64 and a turbulent Mach number of 0.4, with DNS at 512&times;512 and 1024&times;1024 as the reference. Both coarse schemes keep the large vortices of the DNS out to t = 5. The trained scheme follows the DNS kinetic-energy decay more closely than ALDM, which loses energy faster. It under-predicts the density RMS between t/&tau; &asymp; 1 and 3, and its spectrum falls below the DNS at the highest wavenumbers, where ALDM stays closer.</p>
 
       <figure>
-        <img src="/media/learned-weno-cfd/density_fields_2d.png" alt="Density fields from DNS and the four schemes">
-        <figcaption>Density fields at successive timesteps for the DNS reference and the four schemes at 64&times;64. The learned WENO3 tracks the DNS most closely.</figcaption>
+        <img src="/media/learned-weno-cfd/vorticity_fields.png" alt="Vorticity fields from DNS at two resolutions, ALDM and WENO3-NN">
+        <figcaption>Vorticity at t = 0, 1.3, 2.5 and 5.0 from DNS at 512&times;512 and 1024&times;1024, and from ALDM and the trained WENO3-NN at 64&times;64.</figcaption>
       </figure>
 
       <figure>
-        <img src="/media/learned-weno-cfd/evaluation_2d.png" alt="Density-RMS and kinetic-energy decay">
-        <figcaption>Density-RMS and kinetic-energy decay.</figcaption>
-      </figure>
-
-      <figure>
-        <img src="/media/learned-weno-cfd/spectra_evolution_2d.png" alt="Energy spectrum compared against DNS">
-        <figcaption>The energy spectrum compared against DNS.</figcaption>
-      </figure>
-
-      <figure>
-        <img src="/media/learned-weno-cfd/correlation_2d.png" alt="Pointwise field correlation over time">
-        <figcaption>Pointwise field correlation between the coarse-grid solution and the filtered DNS over time. The learned WENO3 maintains correlation longer than the baseline schemes.</figcaption>
+        <img src="/media/learned-weno-cfd/evaluation.png" alt="Density-RMS decay, kinetic-energy decay and energy spectrum">
+        <figcaption>Density-RMS decay, kinetic-energy decay and the energy spectrum at t = 5.</figcaption>
       </figure>
 
       <p>The open question is generalization. Does a scheme trained at one Mach number and grid resolution stay accurate and stable on conditions it never saw, especially once the test case moves into 3D?</p>

@@ -32,7 +32,7 @@
         <a class="active" href="/research/multiphase-flow.html">Multiphase Flow</a>
         <a href="/research/turbulent-flow.html">Turbulent Flow</a>
         <a href="/research/combustion.html">Combustion</a>
-        <a href="/research/machine-learning.html">Machine Learning</a>
+        <a href="/research/numerical-acceleration.html">Numerical Acceleration</a>
       </details>
       <details name="nav" class="nav-group">
         <summary>Publications</summary>
@@ -74,7 +74,7 @@
       <p class="meta">Multiphase Flow &middot; Ongoing<br>
       Authors: Nhan Truong, Prashant Khare</p>
 
-      <p>Gel propellants sit between solids and liquids. They store safely and do not ignite by accident, yet you can still throttle them and restart them, which makes them attractive for tactical missiles and upper-stage propulsion. They are also stubborn to spray. A gel only flows once enough stress is applied, so its breakup is far less predictable than an ordinary liquid. I am simulating how two impinging gel jets form a sheet and break it into droplets, and the work built up in stages.</p>
+      <p>Gel propellants sit between solids and liquids. They store safely and resist accidental ignition, yet they can still be throttled and restarted, which makes them attractive for tactical missiles and upper-stage propulsion. Their gel structure also makes them hard to spray: a gel flows only once enough stress is applied, so its breakup is much less predictable than that of an ordinary liquid. I am simulating how two impinging gel jets form a sheet and break it into droplets, and I built the case up in stages.</p>
 
       <p>I started with two classical validation cases for the non-Newtonian solver. Poiseuille flow checks the analytical power-law profile across flow indices from 0.25 to 2.0, and lid-driven cavity reproduces the primary-vortex location from three published datasets.</p>
 
@@ -92,7 +92,7 @@
         <figcaption>Lid-driven cavity flow at Re = 100 (top) and Re = 500 (bottom), each comparing n = 0.5 (left) and n = 1.5 (right).</figcaption>
       </figure>
 
-      <p>With the rheology checked out, I moved to single-jet injection in Newtonian fluids to stress-test the Direct Forcing Method (DFM) inside the volume-of-fluid (VOF) framework. The DFM has to hold up across very different density ratios, so I compared water injected into air with ethanol injected into nitrogen.</p>
+      <p>With the rheology validated, I moved to single-jet injection of Newtonian fluids to test the Direct Forcing Method (DFM) inside the volume-of-fluid (VOF) framework. Because the DFM must work across very different density ratios, I compared water injected into air with ethanol injected into nitrogen.</p>
 
       <div class="figure-row">
         <figure><video autoplay loop muted playsinline controls src="/media/gel-atomization-impinging-jets/water_air.mp4"></video></figure>
@@ -100,7 +100,7 @@
       </div>
       <p class="meta">Single-jet injection of water into air (left) and ethanol into nitrogen (right). The DFM-in-VOF framework holds the interface across both density ratios.</p>
 
-      <p>Swapping the Newtonian liquid for Carbopol gel and running the same single-jet case, the Herschel-Bulkley model captures the yield-stress behavior, and the jet keeps its column much longer than the Newtonian baseline does at the same conditions.</p>
+      <p>I then replaced the Newtonian liquid with Carbopol gel in the same single-jet case. The Herschel-Bulkley model captures the yield-stress behavior, and the gel jet keeps its column much longer than the Newtonian jet at the same conditions.</p>
 
       <figure>
         <video autoplay loop muted playsinline controls src="/media/gel-atomization-impinging-jets/carbopol_air.mp4"></video>
@@ -140,9 +140,9 @@
       </div>
       <p class="meta">Synthetic shadowgraph at the 80th, 90th, and 99th percentile clip levels (left to right).</p>
 
-      <p>The yield-stress term still blows up at near-zero shear rate, so the model needs careful handling right where the gel is barely moving. The jump from 2D to a fully 3D spray is the next real hurdle, and the angled-jet inlet will need a different boundary-condition workaround in 3D.</p>
+      <p>The yield-stress term still becomes singular at near-zero shear rate, so the model needs careful handling where the gel barely moves. The next step is a fully 3D spray, which will also need a different inlet workaround for the angled jets.</p>
 
-      <p>This project is currently on hold because we found that the case could not be simulated without adaptive mesh refinement (AMR). We are implementing an in-house AMR code for MFC.</p>
+      <p>This project is on hold because the case could not be simulated without adaptive mesh refinement (AMR). We are now building an <a href="/research/amr-mfc.html">in-house AMR framework for MFC</a>.</p>
 
       <footer>&copy; 2026 Nhan Truong Research</footer>
     </div>

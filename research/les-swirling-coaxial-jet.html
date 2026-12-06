@@ -32,7 +32,7 @@
         <a href="/research/multiphase-flow.html">Multiphase Flow</a>
         <a class="active" href="/research/turbulent-flow.html">Turbulent Flow</a>
         <a href="/research/combustion.html">Combustion</a>
-        <a href="/research/machine-learning.html">Machine Learning</a>
+        <a href="/research/numerical-acceleration.html">Numerical Acceleration</a>
       </details>
       <details name="nav" class="nav-group">
         <summary>Publications</summary>
@@ -74,9 +74,9 @@
       <p class="meta">Turbulent Flow &middot; Ongoing<br>
       Authors: Nhan Truong, Kamin Manu</p>
 
-      <p>Swirling injectors show up in nearly every gas turbine and liquid rocket engine. The swirl sets up a recirculation zone that loops hot gas back to ignite incoming reactants. Lose that zone and the flame blows out, which makes it the heart of combustor stability. As the swirl gets stronger the zone changes shape, moving from a pre-vortex-breakdown state toward a central recirculation bubble, but how and why that transition happens still is not settled.</p>
+      <p>Swirling injectors are used in nearly every gas turbine and liquid rocket engine. The swirl creates a recirculation zone that carries hot gas back to ignite the incoming reactants, and without this zone the flame blows out. As the swirl increases, the zone changes shape, from a pre-vortex-breakdown state toward a central recirculation bubble. How and why this transition happens is still not settled.</p>
 
-      <p>The scope of this work is to identify the dominant frequencies of the flow. If any of those frequencies lands close to a natural acoustic mode of the combustor, it can couple with the flame and drive destructive pressure oscillations. Knowing where the strong frequencies sit, and what structures drive them, is the first step to designing around that risk. The setup follows the experimental and numerical study of the same coaxial jet by Pattanshetti and co-workers, so the structures have a reference to sit against.</p>
+      <p>This work identifies the dominant frequencies of the flow. A frequency close to a natural acoustic mode of the combustor can couple with the flame and drive destructive pressure oscillations, so knowing these frequencies and the structures behind them is the first step in designing around that risk. The setup follows the experimental and numerical study of the same coaxial jet by Pattanshetti and co-workers, which gives the results a reference for comparison.</p>
 
       <div class="figure-row">
         <figure><img src="/media/les-swirling-coaxial-jet/domain1.png" alt="Swirling coaxial jet domain, side view"></figure>
@@ -119,7 +119,7 @@
       </div>
       <p class="meta">Spatial mode, temporal coefficient, and FFT for the dataset sampled at the center of the main recirculation region.</p>
 
-      <p>This is where cold-flow POD becomes useful for combustor design. The dominant frequency tells designers which acoustic frequencies the chamber must avoid, with a safety margin. The spatial location tells them where the flame will be most disturbed once combustion is added, since the flame sits in this same region. Doing the analysis in cold flow gives the design team actionable numbers cheaply, before reacting simulations and long before any hardware is built.</p>
+      <p>This is where cold-flow POD helps combustor design. The dominant frequency tells designers which acoustic frequencies the chamber must avoid, with a safety margin. The location of the structure shows where the flame will be most disturbed once combustion is added, since the flame sits in the same region. Because the analysis uses cold flow, it gives these numbers cheaply, before reacting simulations and long before any hardware is built.</p>
 
       <p>The next step is adding combustion. The cold-flow frequencies identified here give a baseline, and a reacting LES will show whether they survive the heat release and how strongly they couple to the acoustic modes of the chamber. After that comes comparison against experimental pressure measurements and any swirler geometry changes that come out of the design loop.</p>
 
