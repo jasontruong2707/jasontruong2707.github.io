@@ -73,6 +73,8 @@
       <h1>Adaptive Mesh Refinement for Compressible Multiphase Flows in MFC</h1>
       <p class="meta">Numerical Acceleration &middot; Ongoing<br>
       Authors: Nhan Truong, Jacob Gamerfelder, Prashant Khare</p>
+      
+      <p><strong>Note that: MFC published their AMR and our work started before they released it.</strong></p>
 
       <p>Compressible multiphase flows contain material interfaces and shocks, and the density changes sharply across both. A simulation needs fine cells in these thin regions to capture them accurately. On a uniform grid, those fine cells fill the whole domain, so the cell count and the number of time steps both grow, and the cost rises quickly. Adaptive mesh refinement (AMR) avoids most of this cost by refining the grid only near the interfaces and shocks. With subcycling, the coarse levels also keep their larger time step.</p>
 
@@ -220,6 +222,13 @@
         <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/IMPLOSION_patch.mp4"></video><figcaption>(b) Patches</figcaption></figure>
       </div>
       <p class="meta">Implosion in a closed box with reflecting walls, with (a) the AMR grid and (b) the patch outlines of each level overlaid on the density. Full screen shows the grid best.</p>
+
+      <h3>Shock Diffraction over a Cylinder</h3>
+      <div class="figure-row">
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/SHOCKCYL_grid.mp4"></video><figcaption>(a) Grid</figcaption></figure>
+        <figure><video autoplay loop muted playsinline controls src="/media/amr-mfc/SHOCKCYL_patch.mp4"></video><figcaption>(b) Patches</figcaption></figure>
+      </div>
+      <p class="meta">Mach 1.5 shock diffraction over a rigid cylinder (immersed boundary), with (a) the AMR grid and (b) the patch outlines of each level overlaid on the density. Full screen shows the grid best.</p>
 
       <footer>&copy; 2026 Nhan Truong Research</footer>
     </div>
